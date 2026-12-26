@@ -1,0 +1,6 @@
+@ClinicAppointmentBooking_HostAddress = http://localhost:5270
+
+GET {{ClinicAppointmentBooking_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
