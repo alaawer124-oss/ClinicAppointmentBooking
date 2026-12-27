@@ -14,13 +14,9 @@ namespace ClinicAppointmentBooking.Repositories
         {
             _context = context;
         }
-        public async Task<Doctor> CheckEmailAsync(DoctorResponse doctorRes)
+        public async Task<Doctor?> CheckEmailAsync(String email)
         {
-            return await _context.Doctors.FirstOrDefaultAsync(d => d.Email == doctorRes.Email);
-        }
-       public async Task<Doctor?> CheckEmailUpAsync(UpdateDoctorRequest updatedoctor)
-        {
-            return await _context.Doctors.FirstOrDefaultAsync(d => d.Email == updatedoctor.Email);
+            return await _context.Doctors.FirstOrDefaultAsync(d => d.Email == email);
         }
         [HttpPost]
         public async Task<int> AddAsync(DoctorResponse doctorRes)

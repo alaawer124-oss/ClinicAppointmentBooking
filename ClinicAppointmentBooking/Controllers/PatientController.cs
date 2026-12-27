@@ -20,7 +20,7 @@ namespace ClinicAppointmentBooking.Controllers
         [HttpPost]
         public async Task<IActionResult> CreatePatient(PatientResponse patientdto)
         {
-            var exist = await _patient.CheckEmailAsync( patientdto);
+            var exist = await _patient.CheckEmailAsync( patientdto.Email);
             if (exist != null)
                 return BadRequest("Email already exists");
             int id = await _patient.AddAsync(patientdto);
@@ -43,7 +43,7 @@ namespace ClinicAppointmentBooking.Controllers
             var patient = await _patient.GetByIdAsync(id);
             if (patient == null)
                 return NotFound();
-            var exist = await _patient.CheckEmailUpAsync(updatePatient);
+            var exist = await _patient.CheckEmailAsync(updatePatient.Email);
             if (exist != null)
                 return BadRequest("Email already exists");
             int result = await _patient.UpdateAsync(id, updatePatient);

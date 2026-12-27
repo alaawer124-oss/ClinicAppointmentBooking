@@ -10,8 +10,7 @@ namespace ClinicAppointmentBooking.Repositories
     public interface IDoctorRepository
     {
 
-        Task<Doctor?> CheckEmailAsync(DoctorResponse doctorRes);
-        Task<Doctor?> CheckEmailUpAsync(UpdateDoctorRequest updatedoctor);
+        Task<Doctor?> CheckEmailAsync(String email);
         Task<int> AddAsync(DoctorResponse doctor);
         Task<Doctor> GetByIdAsync(int id);
         Task<DoctorDetails> GetDetailAsync(int id);

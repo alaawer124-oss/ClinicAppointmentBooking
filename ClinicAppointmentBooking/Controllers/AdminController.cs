@@ -23,7 +23,7 @@ namespace ClinicAppointmentBooking.Controllers
         [HttpPost]
         public async Task<ActionResult> CreateAdmin(AdminResponse adminRes)
         {
-            var admin = await _admins.CheckEmail(adminRes);
+            var admin = await _admins.CheckEmailAsync(adminRes.Email);
             if (admin != null)
                 return BadRequest("Email already exists");
             var id = await _admins.AddAsync(adminRes);
@@ -46,7 +46,7 @@ namespace ClinicAppointmentBooking.Controllers
             var admin = await _admins.GetByIdAsync(id);
             if (admin == null)
                 return NotFound();
-            var adminE = await _admins.CheckEmailUp(updateadmin);
+            var adminE = await _admins.CheckEmailAsync(updateadmin.Email);
             if (adminE != null)
                 return BadRequest("Email already exists");
 

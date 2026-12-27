@@ -31,11 +31,10 @@ namespace ClinicAppointmentBooking
             // Add Controllers
 
             builder.Services.AddControllers();
-            //
-           // bulider.Services.AddSingleton<,>
-
+            // bulider.Services.AddSingleton<,>
             // Add OpenAPI
             builder.Services.AddOpenApi();
+
 
             var app = builder.Build();
 
