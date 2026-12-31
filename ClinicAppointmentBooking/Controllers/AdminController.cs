@@ -2,7 +2,9 @@
 using ClinicAppointmentBooking.Dto;
 using ClinicAppointmentBooking.Entities;
 using ClinicAppointmentBooking.Repositorty;
+using ClinicAppointmentBooking.Services;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -20,6 +22,7 @@ namespace ClinicAppointmentBooking.Controllers
         {
             _admins = admin;
         }
+        [AllowAnonymous]
         [HttpPost]
         public async Task<ActionResult> CreateAdmin(AdminResponse adminRes)
         {

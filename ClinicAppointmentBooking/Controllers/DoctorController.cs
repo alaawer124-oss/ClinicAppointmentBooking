@@ -23,6 +23,7 @@ namespace ClinicAppointmentBooking.Controllers
             _doctors = doctor;
 
         }
+        [AllowAnonymous]
         [HttpPost]
         public async Task<ActionResult<Doctor>> CreateDoctor(DoctorResponse doctorRes)
         {

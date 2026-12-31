@@ -18,7 +18,7 @@ namespace ClinicAppointmentBooking.Controllers
         {
             _patient = patient;
         }
-
+        [AllowAnonymous]
         [HttpPost]
         public async Task<IActionResult> CreatePatient(PatientResponse patientdto)
         {
