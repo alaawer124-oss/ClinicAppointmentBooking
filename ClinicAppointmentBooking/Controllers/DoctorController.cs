@@ -2,6 +2,7 @@
 using ClinicAppointmentBooking.Dto;
 using ClinicAppointmentBooking.Entities;
 using ClinicAppointmentBooking.Repositories;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity.Data;
 using Microsoft.AspNetCore.Mvc;
 
@@ -11,6 +12,7 @@ namespace ClinicAppointmentBooking.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    [Authorize(Roles = "Doctor")]
     public class DoctorController : ControllerBase
     {
 
