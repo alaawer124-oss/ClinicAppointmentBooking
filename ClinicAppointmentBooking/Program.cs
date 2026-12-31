@@ -3,10 +3,14 @@ using ClinicAppointmentBooking.AppDbContext;
 using ClinicAppointmentBooking.Entities;
 using ClinicAppointmentBooking.Repositories;
 using ClinicAppointmentBooking.Repositorty;
+using ClinicAppointmentBooking.Services;
 using ClinicAppointmentBooking.Settings;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
 
 
 
@@ -18,6 +22,26 @@ namespace ClinicAppointmentBooking
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
+            var jwt = builder.Configuration .GetSection("Jwt").Get<JwtSettings>();
+            builder.Services.AddSingleton(jwt!);
+            builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>
+            {
+                options.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuer = true,
+                    ValidateAudience = true,
+                    ValidateLifetime = true,
+                    ValidateIssuerSigningKey = true,
+
+                    ValidIssuer = jwt!.Issuer,
+                    ValidAudience = jwt.Audience,
+
+                    IssuerSigningKey = new SymmetricSecurityKey(
+                        Encoding.UTF8.GetBytes(jwt.Key))
+                };
+            });
+
             // make Repository available
             var connectionString =
                  builder.Configuration.GetConnectionString("DefaultConnection");
@@ -36,7 +60,7 @@ namespace ClinicAppointmentBooking
             builder.Services.AddSingleton<IPasswordHasher<Doctor>, PasswordHasher<Doctor>>();
             builder.Services.AddSingleton<IPasswordHasher<Patient>, PasswordHasher<Patient>>();
             builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("Jwt"));
-            //builder.Services.AddSingleton<ITokenService, TokenService>();
+            builder.Services.AddSingleton<ITokenService, TokenService>();
 
 
             // Add Controllers
