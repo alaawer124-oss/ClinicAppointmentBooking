@@ -2,7 +2,7 @@
 
 namespace ClinicAppointmentBooking.Dto
 {
-    public class loginAdmin
+    public class loginrequest
     {
         [Required(ErrorMessage = ("Enter Email"))]
         [EmailAddress(ErrorMessage = "Invalid email format")]
