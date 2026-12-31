@@ -15,14 +15,9 @@ namespace ClinicAppointmentBooking.Repositorty
             _context = context;
         }
 
-        public async Task<Admin?> CheckEmail(AdminResponse adminRes)
-        {
-            return await _context.Admins
-                .FirstOrDefaultAsync(a => a.Email == adminRes.Email);
-        }
-        public async Task<Admin?> CheckEmailUp(UpdateAdminRequest updateadmin)
-        {
-            return await _context.Admins.FirstOrDefaultAsync(a => a.Email == updateadmin.Email);
+        public async Task<Admin?> CheckEmailAsync(string email) 
+        { 
+           return await _context.Admins.FirstOrDefaultAsync(a => a.Email == email);
         }
         public async Task<Admin?> GetByIdAsync(int id)
         {

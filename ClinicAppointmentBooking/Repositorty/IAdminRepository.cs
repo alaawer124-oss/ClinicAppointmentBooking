@@ -5,8 +5,7 @@ namespace ClinicAppointmentBooking.Repositorty
 {
     public interface IAdminRepository
     {
-        Task<Admin ?> CheckEmail(AdminResponse adminRes);
-        Task<Admin?> CheckEmailUp(UpdateAdminRequest updateadmin);
+        Task<Admin?> CheckEmailAsync(string email);
         Task<Admin?> GetByIdAsync(int id);
         Task<int> AddAsync(AdminResponse admin);
         Task<AdminDetails> GetDetailAsync(int id);

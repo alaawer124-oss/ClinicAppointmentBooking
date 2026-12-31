@@ -21,14 +21,12 @@ namespace ClinicAppointmentBooking.Repositorty
             return await _context.Patients.FindAsync(id);
            
         }
-        public async Task<Patient ?>CheckEmailAsync(PatientResponse patient)
+        public async Task<Patient?> CheckEmailAsync(string email)
         {
-            return await _context.Patients.FirstOrDefaultAsync(p => p.Email == patient.Email);
+
+            return await _context.Patients.FirstOrDefaultAsync(p => p.Email == email);
         }
-        public async Task<Patient?> CheckEmailUpAsync(UpdatePatientRequest updatePatient)
-        {
-            return await _context.Patients.FirstOrDefaultAsync(p => p.Email == updatePatient.Email);
-        }
+
         public async Task<int> AddAsync(PatientResponse patient)
         {
           var newPatient = new Patient

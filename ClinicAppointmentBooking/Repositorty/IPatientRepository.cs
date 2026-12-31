@@ -6,8 +6,7 @@ namespace ClinicAppointmentBooking.Repositorty
 {
     public interface IPatientRepository
     {
-        Task<Patient ?> CheckEmailAsync(PatientResponse patient);
-        Task<Patient?> CheckEmailUpAsync(UpdatePatientRequest updatePatient);
+        Task<Patient?> CheckEmailAsync(string email);
         Task<int> AddAsync(PatientResponse patient);
         Task<Patient> GetByIdAsync(int id);
         Task<PatientDetails> GetDetailAsync(int id);

@@ -1,8 +1,13 @@
 
 using ClinicAppointmentBooking.AppDbContext;
+using ClinicAppointmentBooking.Entities;
 using ClinicAppointmentBooking.Repositories;
 using ClinicAppointmentBooking.Repositorty;
+using ClinicAppointmentBooking.Settings;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+
 
 
 namespace ClinicAppointmentBooking
@@ -26,6 +31,12 @@ namespace ClinicAppointmentBooking
             builder.Services.AddScoped<IAdminRepository, AdminRepository>();
             builder.Services.AddScoped<IPatientRepository, PatientRepository>();
             builder.Services.AddScoped<ISpecialtyRepository, SpecialtyRepository>();
+
+            builder.Services.AddSingleton<IPasswordHasher<Admin>, PasswordHasher<Admin>>();
+            builder.Services.AddSingleton<IPasswordHasher<Doctor>, PasswordHasher<Doctor>>();
+            builder.Services.AddSingleton<IPasswordHasher<Patient>, PasswordHasher<Patient>>();
+            builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("Jwt"));
+            //builder.Services.AddSingleton<ITokenService, TokenService>();
 
 
             // Add Controllers
