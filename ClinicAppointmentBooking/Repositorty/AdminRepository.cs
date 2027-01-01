@@ -2,6 +2,7 @@
 using ClinicAppointmentBooking.Dto;
 using ClinicAppointmentBooking.Entities;
 using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,9 +11,11 @@ namespace ClinicAppointmentBooking.Repositorty
     public class AdminRepository : IAdminRepository
     {
         private readonly AppointmentDbContect _context;
-        public AdminRepository(AppointmentDbContect context)
+        private readonly IPasswordHasher<Admin> _adminHasher;
+        public AdminRepository(AppointmentDbContect context, IPasswordHasher<Admin> adminHasher)
         {
             _context = context;
+            _adminHasher = adminHasher;
         }
 
         public async Task<Admin?> CheckEmailAsync(string email) 
@@ -27,14 +30,20 @@ namespace ClinicAppointmentBooking.Repositorty
 
         public async Task<int> AddAsync(AdminResponse adminRes)
         {
+            //علشان نتأكد إن كل ID المستخدم بعته موجود في Database، ومفيش ID غلط.
+            var specialties = await _context.Specialties.Where(s => adminRes.SpecialtyIds.Contains(s.SpecialtyId)).ToListAsync();
             // Convert AdminDTO to Admin entity
             var newAdmin = new Admin
             {
                 FullName = adminRes.FullName,
                 Email = adminRes.Email,
-                PasswordHash = adminRes.Password ,
-                Specialties = (ICollection<Specialty>)adminRes.SpecialtyIds
-                
+                // Convert plain password to Hash
+                PasswordHash = _adminHasher.HashPassword(
+                null!,
+                adminRes.Password
+            ),
+                Specialties = specialties
+
             };
             await _context.Admins.AddAsync(newAdmin);
             await _context.SaveChangesAsync();
