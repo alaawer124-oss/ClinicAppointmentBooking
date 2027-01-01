@@ -2,6 +2,7 @@
 using ClinicAppointmentBooking.Dto;
 using ClinicAppointmentBooking.Entities;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
 
 
 namespace ClinicAppointmentBooking.Repositorty
@@ -10,9 +11,11 @@ namespace ClinicAppointmentBooking.Repositorty
 
     {
         private readonly AppointmentDbContect _context;
-        public PatientRepository(AppointmentDbContect context)
+        private readonly IPasswordHasher<Patient> _patientHasher;
+        public PatientRepository(AppointmentDbContect context, IPasswordHasher<Patient> patientHasher)
         {
             _context = context;
+            _patientHasher = patientHasher;
         }
 
 
@@ -33,8 +36,12 @@ namespace ClinicAppointmentBooking.Repositorty
           {
             FullName = patient.FullName,
             Email = patient.Email,
-            PasswordHash = patient.Password,
-            descriptionofhealth = patient.descriptionofhealth,
+              // Convert Password to Hash
+              PasswordHash = _patientHasher.HashPassword(
+            null!,
+            patient.Password
+        ),
+              descriptionofhealth = patient.descriptionofhealth,
             Age = patient.Age,
             Gender = patient.Gender
           };

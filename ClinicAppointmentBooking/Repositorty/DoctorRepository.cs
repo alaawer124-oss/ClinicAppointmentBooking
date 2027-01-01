@@ -1,8 +1,10 @@
 ﻿using ClinicAppointmentBooking.AppDbContext;
 using ClinicAppointmentBooking.Dto;
 using ClinicAppointmentBooking.Entities;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
 
 namespace ClinicAppointmentBooking.Repositories
 {
@@ -10,9 +12,11 @@ namespace ClinicAppointmentBooking.Repositories
     {
         //
         private readonly AppointmentDbContect _context;
-        public DoctorRepository(AppointmentDbContect context)
+        private readonly IPasswordHasher<Doctor> _doctorHasher;
+        public DoctorRepository(AppointmentDbContect context, IPasswordHasher<Doctor> doctorHasher)
         {
             _context = context;
+            _doctorHasher = doctorHasher;
         }
         public async Task<Doctor?> CheckEmailAsync(String email)
         {
@@ -33,7 +37,11 @@ namespace ClinicAppointmentBooking.Repositories
             {
                 FullName = doctorRes.FullName,
                 Email = doctorRes.Email,
-                PasswordHash = doctorRes.Password,
+                // Convert Password to Hash
+                PasswordHash = _doctorHasher.HashPassword(
+                    null!,
+                    doctorRes.Password
+                ),
 
                 // Automatically get specialization from Specialty table
                 Specialization = specialty.Name,
