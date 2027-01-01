@@ -11,7 +11,8 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
-
+using Microsoft.OpenApi;
+using System.Reflection.Metadata;
 
 
 namespace ClinicAppointmentBooking
@@ -66,12 +67,37 @@ namespace ClinicAppointmentBooking
             // Add Controllers
 
             builder.Services.AddControllers();
+
+            // Add Swagger
+            builder.Services.AddEndpointsApiExplorer();
+            builder.Services.AddSwaggerGen(
+                options =>
+                {
+                    options.AddSecurityDefinition("bearer", new OpenApiSecurityScheme
+                    {
+                        Type = SecuritySchemeType.Http,
+                        Scheme = "bearer",
+                        BearerFormat = "JWT",
+                    });
+                    options.AddSecurityRequirement
+                          (document => new OpenApiSecurityRequirement
+                          {
+                              [new OpenApiSecuritySchemeReference("bearer", document)] = []
+                          }
+                          );
+                }
+                );
+
+
             // bulider.Services.AddSingleton<,>
             // Add OpenAPI
             builder.Services.AddOpenApi();
 
 
             var app = builder.Build();
+            //add swagger
+            app.UseSwagger();
+            app.UseSwaggerUI();
 
             if (app.Environment.IsDevelopment())
             {
