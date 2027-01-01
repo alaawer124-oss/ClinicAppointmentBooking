@@ -36,4 +36,8 @@
     <None Include="C:\Users\DELL\source\repos\ClinicAppointmentBooking\ClinicAppointmentBooking\Services\.editorconfig" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="README.md\" />
+  </ItemGroup>
+
 </Project>
